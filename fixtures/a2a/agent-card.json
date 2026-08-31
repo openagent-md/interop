@@ -1,0 +1,63 @@
+{
+  "name": "OpenAgent Example Research Agent",
+  "description": "Accepts research work and returns an attributable report as a durable artifact.",
+  "supportedInterfaces": [
+    {
+      "url": "https://agents.openagent.md/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "url": "https://openagent.md",
+    "organization": "OpenAgent"
+  },
+  "version": "0.1.0",
+  "documentationUrl": "https://openagent.md/docs/interoperability",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false,
+    "extensions": []
+  },
+  "securitySchemes": {
+    "oauth2": {
+      "oauth2SecurityScheme": {
+        "description": "OAuth 2.0 bearer access token.",
+        "oauth2MetadataUrl": "https://agents.openagent.md/.well-known/oauth-authorization-server"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "oauth2": {
+          "list": ["agent.work"]
+        }
+      }
+    }
+  ],
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "research-report",
+      "name": "Research report",
+      "description": "Research a bounded question and return a sourced report.",
+      "tags": ["research", "report"],
+      "examples": ["Compare the current approaches and return a cited recommendation."],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/plain", "application/json"],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "oauth2": {
+              "list": ["agent.work"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "signatures": []
+}

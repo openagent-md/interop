@@ -1,0 +1,22 @@
+{
+  "jsonrpc": "2.0",
+  "id": "request-1",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "message-018f5ed8",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "text": "Compare the current approaches and return a cited recommendation.",
+          "mediaType": "text/plain"
+        }
+      ]
+    },
+    "configuration": {
+      "acceptedOutputModes": ["text/plain", "application/json"],
+      "historyLength": 10,
+      "returnImmediately": true
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagent.md/schemas/mcp-modern-response-profile.schema.json",
+  "title": "OpenAgent MCP 2026-07-28 response profile",
+  "type": "object",
+  "required": ["jsonrpc", "id", "result"],
+  "properties": {
+    "jsonrpc": { "const": "2.0" },
+    "id": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+    "result": {
+      "oneOf": [
+        { "$ref": "#/$defs/discoverResult" },
+        { "$ref": "#/$defs/toolsListResult" }
+      ]
+    }
+  },
+  "$defs": {
+    "baseResult": {
+      "type": "object",
+      "required": ["resultType"],
+      "properties": {
+        "resultType": { "const": "complete" },
+        "_meta": { "type": "object" }
+      }
+    },
+    "discoverResult": {
+      "allOf": [
+        { "$ref": "#/$defs/baseResult" },
+        {
+          "type": "object",
+          "required": ["supportedVersions", "capabilities", "ttlMs", "cacheScope"],
+          "properties": {
+            "supportedVersions": {
+              "type": "array",
+              "contains": { "const": "2026-07-28" },
+              "items": { "type": "string" }
+            },
+            "capabilities": { "type": "object" },
+            "instructions": { "type": "string" },
+            "ttlMs": { "type": "integer", "minimum": 0 },
+            "cacheScope": { "enum": ["public", "private"] }
+          }
+        }
+      ]
+    },
+    "toolsListResult": {
+      "allOf": [
+        { "$ref": "#/$defs/baseResult" },
+        {
+          "type": "object",
+          "required": ["tools", "ttlMs", "cacheScope"],
+          "properties": {
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "description", "inputSchema"],
+                "properties": {
+                  "name": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+                  "description": { "type": "string" },
+                  "inputSchema": { "type": "object" },
+                  "outputSchema": { "type": "object" }
+                }
+              }
+            },
+            "nextCursor": { "type": "string" },
+            "ttlMs": { "type": "integer", "minimum": 0 },
+            "cacheScope": { "enum": ["public", "private"] }
+          }
+        }
+      ]
+    }
+  }
+}

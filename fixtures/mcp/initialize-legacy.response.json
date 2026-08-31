@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": "initialize-1",
+  "result": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "openagent-capabilities",
+      "version": "0.1.0"
+    },
+    "instructions": "Provides authorized organizational tools to agent runtimes."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": "request-2",
+  "method": "GetTask",
+  "params": {
+    "id": "task-018f5ed9",
+    "historyLength": 10
+  }
+}

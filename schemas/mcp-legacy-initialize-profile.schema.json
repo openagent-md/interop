@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagent.md/schemas/mcp-legacy-initialize-profile.schema.json",
+  "title": "OpenAgent MCP 2025-11-25 initialize compatibility profile",
+  "$comment": "Legacy-era compatibility fixture. New clients should prefer MCP 2026-07-28.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["jsonrpc", "id", "method", "params"],
+      "properties": {
+        "jsonrpc": { "const": "2.0" },
+        "id": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+        "method": { "const": "initialize" },
+        "params": {
+          "type": "object",
+          "required": ["protocolVersion", "capabilities", "clientInfo"],
+          "properties": {
+            "protocolVersion": { "const": "2025-11-25" },
+            "capabilities": { "type": "object" },
+            "clientInfo": {
+              "type": "object",
+              "required": ["name", "version"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["jsonrpc", "id", "result"],
+      "properties": {
+        "jsonrpc": { "const": "2.0" },
+        "id": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+        "result": {
+          "type": "object",
+          "required": ["protocolVersion", "capabilities", "serverInfo"],
+          "properties": {
+            "protocolVersion": { "const": "2025-11-25" },
+            "capabilities": { "type": "object" },
+            "serverInfo": {
+              "type": "object",
+              "required": ["name", "version"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 }
+              }
+            },
+            "instructions": { "type": "string" }
+          }
+        }
+      }
+    }
+  ]
+}

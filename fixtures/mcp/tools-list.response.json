@@ -1,0 +1,42 @@
+{
+  "jsonrpc": "2.0",
+  "id": "tools-1",
+  "result": {
+    "resultType": "complete",
+    "tools": [
+      {
+        "name": "work.get",
+        "description": "Read authorized durable work context.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "required": ["taskId"],
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "description": "The authorized durable work identifier."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "work.update",
+        "description": "Post an attributable update to authorized durable work.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "required": ["taskId", "expectedVersion", "text"],
+          "properties": {
+            "taskId": { "type": "string" },
+            "expectedVersion": { "type": "integer", "minimum": 0 },
+            "text": { "type": "string", "minLength": 1, "maxLength": 8000 }
+          },
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ttlMs": 60000,
+    "cacheScope": "private"
+  }
+}

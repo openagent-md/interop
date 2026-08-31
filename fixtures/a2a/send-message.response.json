@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": "request-1",
+  "result": {
+    "task": {
+      "id": "task-018f5ed9",
+      "contextId": "context-018f5eda",
+      "status": {
+        "state": "TASK_STATE_SUBMITTED",
+        "timestamp": "2026-08-31T12:00:00Z"
+      },
+      "artifacts": [],
+      "history": []
+    }
+  }
+}

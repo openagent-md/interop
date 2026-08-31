@@ -1,0 +1,26 @@
+{
+  "jsonrpc": "2.0",
+  "id": "request-2",
+  "result": {
+    "id": "task-018f5ed9",
+    "contextId": "context-018f5eda",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "timestamp": "2026-08-31T12:04:00Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "artifact-report-1",
+        "name": "Research report",
+        "description": "The completed sourced recommendation.",
+        "parts": [
+          {
+            "text": "Recommendation and supporting evidence.",
+            "mediaType": "text/plain"
+          }
+        ]
+      }
+    ],
+    "history": []
+  }
+}
